@@ -26,7 +26,7 @@
     window.addEventListener('resize', function () { if (window.innerWidth > 820) { setOpen(false); } });
   }
 
-  /* CTA click tracking: every "Start deletework Now" button carries data-cta */
+  /* CTA click tracking: every "deletework Now" button carries data-cta */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-cta]');
     if (!a) { return; }
@@ -38,11 +38,13 @@
     });
   });
 
-  /* Booking: calendar embed + direct fallback button */
+  /* Booking: Calendly is inlined on /book. Do not replace an official widget with a raw iframe.
+     If a booking URL is present and no widget exists, fall back to an iframe. Direct link falls back to mailto while still a placeholder. */
   var slot = document.querySelector('[data-booking-embed]');
   var direct = document.querySelector('[data-booking-direct]');
   var bookingUrl = slot ? slot.getAttribute('data-booking-embed') : '';
-  if (slot && !isPlaceholder(bookingUrl)) {
+  var hasOfficialWidget = !!(slot && slot.querySelector('.calendly-inline-widget'));
+  if (slot && !hasOfficialWidget && !isPlaceholder(bookingUrl)) {
     var frame = document.createElement('iframe');
     frame.src = bookingUrl;
     frame.title = 'Book a 20-minute intro call';
