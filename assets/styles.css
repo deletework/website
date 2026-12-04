@@ -162,16 +162,22 @@ section{border-bottom:1px solid var(--line)}
    white gap under it. */
 .wrap--book{max-width:1240px}
 .section--book{padding-top:clamp(36px,5vw,64px)}
-.book-stack{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-.book-stack > div{background:var(--bg);padding:clamp(28px,3.4vw,48px) 0}
+/* No box around the embed: no border, gap-line, radius or shadow. */
+.book-stack{display:grid;gap:0;background:transparent;border:0;box-shadow:none}
+.book-stack > div{background:var(--bg);padding:clamp(28px,3.4vw,48px) 0;border:0;box-shadow:none}
 .book-calendar{padding-top:clamp(16px,2.5vw,28px)}
 .book-calendar-inner{width:100%;margin-inline:auto}
 .book-form-inner{width:100%;max-width:640px;margin-inline:auto}
-.embed-crop{width:100%;margin:0 auto}
-.embed-slot{border:1px dashed var(--line-strong);min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:32px;margin:0}
-.embed-slot iframe{width:100%;height:100%;border:0;background:#000;display:block}
-.embed-slot.is-live{border:0;padding:0;width:100%;height:auto;min-height:0;background:#000;overflow:visible}
-.embed-slot .calendly-inline-widget{width:100%;min-width:320px;height:1100px;overflow:visible}
+.embed-crop{width:100%;margin:0 auto;background:transparent;border:0;box-shadow:none;border-radius:0}
+.embed-slot{border:1px dashed var(--line-strong);min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:32px;margin:0;background:transparent;box-shadow:none;border-radius:0}
+.embed-slot iframe{width:100%;height:100%;border:0;background:#000;display:block;box-shadow:none;border-radius:0}
+.embed-slot.is-live{border:0;padding:0;width:100%;height:auto;min-height:0;background:#000;overflow:visible;box-shadow:none;border-radius:0}
+.embed-slot .calendly-inline-widget{width:100%;min-width:320px;height:1100px;overflow:visible;background:#000;border:0;box-shadow:none;border-radius:0;color-scheme:light}
+/* The site is color-scheme:dark. Calendly's iframe is light, so the browser
+   paints an opaque white canvas behind it unless the iframe is also light.
+   color-scheme:light makes that canvas transparent; our #000 then shows. */
+.embed-slot .calendly-inline-widget iframe,
+.embed-slot.is-live iframe{color-scheme:light;background:#000;border:0;box-shadow:none;border-radius:0}
 /* Calendly sometimes reports the short 2-column page_height (~662px) while
    still painting the stacked month grid, which clips the calendar. Keep a
    floor on wide screens. Narrow layouts report a true ~1035px and should
