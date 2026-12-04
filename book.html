@@ -44,7 +44,7 @@
     window.gtag('config', window.DW_GA4_ID);
   }
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://deletework.com/#organization", "name": "deletework", "url": "https://deletework.com/", "logo": "https://deletework.com/assets/favicon.png", "image": "https://deletework.com/assets/og-image.png", "slogan": "Most work should not exist.", "email": "start@deletework.com", "areaServed": "CA", "sameAs": ["https://www.linkedin.com/in/jasonmgrant/", "https://www.youtube.com/@JasonMGrant/"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "start@deletework.com", "availableLanguage": "en"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://deletework.com/#organization", "name": "deletework", "url": "https://deletework.com/", "logo": "https://deletework.com/assets/favicon.png", "image": "https://deletework.com/assets/og-image.png", "slogan": "Most work should not exist.", "email": "start@deletework.com", "areaServed": "CA", "sameAs": ["https://www.linkedin.com/company/deletework", "https://www.youtube.com/@JasonMGrant/"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "start@deletework.com", "availableLanguage": "en"}}</script>
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -70,20 +70,24 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="schedule">
-  <div class="wrap">
-    <div class="book-grid">
-      <div>
-        <h2 id="schedule" style="font-size:clamp(26px,2.8vw,36px)">Pick a time</h2>
-        <!-- Calendly inline widget. Brand colors: black ground, white text, slate primary for readable button contrast. -->
+<section class="section section--book" aria-label="Book a 20-minute intro call">
+  <div class="wrap wrap--book">
+    <div class="book-stack">
+      <div class="book-calendar">
+        <div class="book-calendar-inner">
+        <!-- Calendly inline widget. Wide centered slot so Calendly uses its desktop 2-column layout. Brand colors: black ground, white text, slate primary. -->
+        <div class="embed-crop">
         <div class="embed-slot is-live">
-          <div class="calendly-inline-widget" data-url="https://calendly.com/deletework/meetup?background_color=000000&amp;text_color=ffffff&amp;primary_color=50555e&amp;hide_gdpr_banner=1" style="min-width:320px;height:1050px;"></div>
+          <div class="calendly-inline-widget" data-url="https://calendly.com/deletework/meetup?background_color=000000&amp;text_color=ffffff&amp;primary_color=50555e&amp;hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
           <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+        </div>
         </div>
         <p class="book-fallback">If the calendar does not load, use the button below or the form.</p>
         <a class="btn" href="https://calendly.com/deletework/meetup" data-booking-direct data-cta="book-direct" target="_blank" rel="noopener">deletework Now <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
-      <div>
+      <div class="book-form">
+        <div class="book-form-inner">
         <h2 style="font-size:clamp(26px,2.8vw,36px)">Or send your details</h2>
         <p>We will reach out to set up the call.</p>
         <!-- Backup form: replace [APPS_SCRIPT_FORM_URL] with the deployed Google Apps Script web app URL. -->
@@ -101,12 +105,13 @@
               <option>Over 100</option>
             </select>
           </div>
-          <div class="field"><label for="f-tools">What tools or systems does the team use now?</label><textarea id="f-tools" name="tools" rows="4"></textarea></div>
+          <div class="field"><label for="f-tools">What work shouldn't exist?</label><textarea id="f-tools" name="tools" rows="4" placeholder=""></textarea></div>
           <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div><button class="btn btn--lg" type="submit">Send details <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
           <p class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
           <p class="fine">We use these details only to set up your call. See our <a class="link" href="/legal">privacy policy</a>.</p>
         </form>
+        </div>
       </div>
     </div>
   </div>
@@ -132,14 +137,14 @@
         <h2>Contact</h2>
         <ul>
           <li><a href="mailto:start@deletework.com">start@deletework.com</a></li>
-          <li><a href="https://www.linkedin.com/in/jasonmgrant/" rel="noopener" target="_blank">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/company/deletework" rel="noopener" target="_blank">LinkedIn</a></li>
           <li><a href="https://www.youtube.com/@JasonMGrant/" rel="noopener" target="_blank">YouTube</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 deletework</span>
-      <address>[CASL_MAILING_ADDRESS]</address>
+      <address>2 Toronto Street Suite 442, Toronto, ON M5C 2B5, Canada</address>
     </div>
   </div>
 </footer>
