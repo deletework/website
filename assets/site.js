@@ -57,6 +57,23 @@
     direct.setAttribute('href', 'mailto:start@deletework.com?subject=' + encodeURIComponent('Intro call'));
   }
 
+
+  /* Calendly data-resize sets the widget height from a page_height message.
+     On a wide parent it sometimes reports the short 2-column height (~662px)
+     while still painting the stacked month grid, which clips the dates.
+     Raise those short reports; trust taller ones (mobile ~1035px, or the
+     time-slot picker growing past the initial fallback). */
+  var CALENDLY_HEIGHT_FLOOR = 1100;
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.event !== 'calendly.page_height') { return; }
+    var widget = document.querySelector('.calendly-inline-widget');
+    if (!widget) { return; }
+    var reported = parseInt((e.data.payload && e.data.payload.height) || '0', 10);
+    if (!reported) { return; }
+    var next = reported < 900 ? Math.max(reported, CALENDLY_HEIGHT_FLOOR) : reported;
+    requestAnimationFrame(function () { widget.style.height = next + 'px'; });
+  });
+
   /* Backup form */
   var form = document.querySelector('[data-book-form]');
   if (form) {
