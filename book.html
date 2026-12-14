@@ -97,7 +97,7 @@
         <!-- Calendly inline widget. data-resize lets the iframe grow to the month grid and time-slot picker. Brand colors: black ground, white text, slate primary. -->
         <div class="embed-crop">
         <div class="embed-slot is-live">
-          <div class="calendly-inline-widget" data-url="https://calendly.com/deletework/meetup?background_color=000000&amp;text_color=ffffff&amp;primary_color=50555e&amp;hide_gdpr_banner=1" data-resize="true" style="min-width:320px;color-scheme:light;"></div>
+          <div class="calendly-inline-widget" data-url="https://calendly.com/deletework/meetup?background_color=000000&amp;text_color=ffffff&amp;primary_color=50555e&amp;hide_gdpr_banner=1" data-resize="true" style="color-scheme:light;"></div>
           <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
         </div>
         </div>
@@ -109,8 +109,8 @@
         <div class="book-form-inner">
         <h2 style="font-size:clamp(26px,2.8vw,36px)">Or send your details</h2>
         <p>We will reach out to set up the call.</p>
-        <!-- Backup form: replace [APPS_SCRIPT_FORM_URL] with the deployed Google Apps Script web app URL. -->
-        <form class="form" action="[APPS_SCRIPT_FORM_URL]" method="post" data-book-form novalidate>
+        <!-- Backup form: replace https://script.google.com/macros/s/AKfycbxIljhRYljL0TRnPnupGTmDFkII8VDWM5fExCu4y9NB2qL5RgN7WQtfW-SXw5NFAQH-Pw/exec with the deployed Google Apps Script web app URL. -->
+        <form class="form" action="https://script.google.com/macros/s/AKfycbxIljhRYljL0TRnPnupGTmDFkII8VDWM5fExCu4y9NB2qL5RgN7WQtfW-SXw5NFAQH-Pw/exec" method="post" data-book-form novalidate>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
