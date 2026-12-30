@@ -106,7 +106,7 @@
       submit.textContent = 'Sending';
       var params = new URLSearchParams();
       data.forEach(function (v, k) { params.append(k, v); });
-      params.append('page', window.location.href);
+      params.append('page', window.DWTracking ? window.DWTracking.withUtm(window.location.href) : window.location.href);
       fetch(endpoint, { method: 'POST', mode: 'no-cors', body: params })
         .then(function () {
           form.reset();
